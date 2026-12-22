@@ -13,7 +13,7 @@ pages and saved 54 screenshots in 2.8 minutes, with no errors.
 
 Output in out\\day4\\: report.md, state.json and screenshots\\.
 
-Run:  uv run main.py day4   (add --live to pin Live View on the right)
+Run:  uv run main.py day4   (add --live to open Live View)
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ class SignedInReport:
 
     Args:
         config: The study settings.
-        show_live_view: True to pin Live View on the right of the screen.
+        show_live_view: True to open Live View.
     """
 
     LAST_PAGE_TO_TRY = 50  # the site has 10 pages; this is only a safety stop
@@ -96,7 +96,7 @@ class SignedInReport:
             try:
                 say("Remote browser session created")
                 if self.show_live_view and browser.live_view_url:
-                    LiveView.open_pinned_window(browser.live_view_url)
+                    LiveView.open_in_default_browser(browser.live_view_url)
                     await asyncio.sleep(8)
                 await self.sign_in_with_saved_secrets(browser, tools, results)
                 await self.find_new_quotes(browser, quotes_seen_before, results)

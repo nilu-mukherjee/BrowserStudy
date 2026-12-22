@@ -11,7 +11,7 @@ Usage (from the project folder):
     uv run main.py day5 --mode mfa --live      Day 5: hand-off to you in Live View
 
 Options:
-    --live                   Pin Live View on the right of the screen (day4 and day5).
+    --live                   Open Live View in your browser (day4 and day5).
 
 Every browser session is recorded (a Playwright trace you can replay in the portal under
 Browser sessions > Browser activity log), and its ID is added to out\\sessions.log.
@@ -34,7 +34,7 @@ def read_command_line() -> argparse.Namespace:
     parser.add_argument("--mode", default="repeat", choices=["mfa", "bot", "repeat", "repeat-serial"],
                         help="Day 5 only: which experiment to run (default: repeat)")
     parser.add_argument("--live", action="store_true",
-                        help="Day 4 and Day 5: pin Live View on the right of the screen")
+                        help="Day 4 and Day 5: open Live View in your browser")
     return parser.parse_args()
 
 

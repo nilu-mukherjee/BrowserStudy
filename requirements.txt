@@ -4,10 +4,8 @@
 # `uv export --frozen --format requirements.txt --no-hashes --no-emit-project`), so a fresh
 # install behaves the same as the recorded runs.
 #
-# Tested with: Windows 11, CPython 3.14.11.
-# Install:     python -m venv .venv
-#              .venv\Scripts\python.exe -m pip install -r requirements.txt      (Windows)
-#              .venv/bin/python -m pip install -r requirements.txt              (macOS, Linux)
+# Tested with: CPython 3.14.11.
+# Install:     pip install -r requirements.txt   (in a virtual environment)
 # Or with uv:  uv sync   (uses pyproject.toml + uv.lock, same versions)
 #
 # mcp stays at 1.30.0 on purpose: newer releases renamed the client API this code uses.

@@ -14,7 +14,7 @@ Every run saves its evidence in out\\day5\\<mode>\\: run.log, events.jsonl (ever
 its timing), screenshots, the remote browser's console messages and network requests, and
 summary.json.
 
-Run:  uv run main.py day5 --mode repeat     (add --live to pin Live View on the right)
+Run:  uv run main.py day5 --mode repeat     (add --live to open Live View)
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ class Day5Experiments:
     Args:
         config: The study settings.
         mode: One of MODES.
-        show_live_view: True to pin Live View on the right of the screen.
+        show_live_view: True to open Live View.
         repeat_count: How many signed-in runs the repeat modes do (DAY5_RUNS overrides it).
     """
 
@@ -136,7 +136,7 @@ class Day5Experiments:
                               checks_after=()) -> dict:
         """Run one browser session from start to finish and return its summary.
 
-        Steps: open the browser, optionally pin Live View, let the agent do the task, run the
+        Steps: open the browser, optionally open Live View, let the agent do the task, run the
         code checks, save console and network logs, close the browser, then prove the closed
         session can't be used any more.
 
@@ -169,8 +169,8 @@ class Day5Experiments:
             try:
                 summary["live_view_offered"] = bool(browser.live_view_url)
                 if self.show_live_view and browser.live_view_url:
-                    LiveView.open_pinned_window(browser.live_view_url)
-                    say("    Live View opened on the right")
+                    LiveView.open_in_default_browser(browser.live_view_url)
+                    say("    Live View opened")
                     await asyncio.sleep(8)
 
                 extra_tools = [build_tool(context) for build_tool in our_tools]

@@ -80,19 +80,17 @@ the code reads on later runs (`day3-state.json`, `day4\state.json`).
 
 | What | Version used in the study | Why |
 | --- | --- | --- |
-| Windows, macOS or Linux | Windows 11 | The study ran on Windows 11; macOS and Linux have not been tried |
-| PowerShell | any recent | The setup commands in section 3 are PowerShell; on macOS and Linux, install PowerShell 7 and use `pwsh` |
+| PowerShell | any recent | The Azure setup commands in section 3 are written for it |
 | Git | any recent | To clone the repository |
 | Python | CPython 3.14.11 | `pyproject.toml` asks for 3.14 or newer |
 | uv (recommended) | 0.13.15 | Creates `.venv` and installs the exact versions from `uv.lock` |
 | Azure Developer CLI (`azd`) | any recent | The code gets its Entra ID tokens from this login |
 | Azure CLI (`az`) | 2.94.1 checked | The one-time Azure setup commands in section 3 |
-| Google Chrome | any recent | Optional, for `--live` (the pinned Live View window on Windows); set its path in `CHROME_PATH` (3.6) |
 | Azure subscription | with Owner rights | To create resources and give roles (section 3) |
 
 ### Get the code
 
-Clone the repository and open the new folder in PowerShell:
+Clone the repository and open the new folder:
 
 ```powershell
 git clone https://github.com/nilu-mukherjee/BrowserStudy.git
@@ -108,18 +106,10 @@ Run the commands in this README from that folder.
 uv sync
 ```
 
-**Option B, pip.**
+**Option B, pip.** In a virtual environment:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-On macOS and Linux, use `.venv/bin/python` in place of `.venv\Scripts\python.exe`:
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 `requirements.txt` holds the same 68 pinned versions as `uv.lock`. The eight libraries the code imports directly are at the top: `mcp`, `httpx`, `azure-identity`, `langchain`, `langchain-core`, `langchain-openai`, `langchain-mcp-adapters` and `langgraph`. Keep `mcp` at **1.30.0**: newer releases renamed the client API this code uses.
@@ -390,7 +380,6 @@ Every setting lives in `.env` in the project folder; nothing is written in the c
 | `KEY_VAULT_NAME` | `kv-nilu-study-8579` | 3.4; the code doesn't read it |
 | `PRACTICE_SITE` | `https://quotes.toscrape.com` | Leave for the study days |
 | `OUTPUT_FOLDER` | `out` | Results folder, inside the project folder |
-| `CHROME_PATH` | `C:\<your-chrome-folder>\chrome.exe` | Only for `--live`: put where `chrome.exe` is on your PC |
 | `STEP_PAUSE` | not set (4 seconds) | Optional: pause between Day 2 check steps |
 | `DAY5_RUNS` | not set (3 runs) | Optional: how many Day 5 repeat runs |
 
@@ -449,11 +438,11 @@ uv run main.py day5 --mode repeat-serial   # the same, one tool call per model t
 uv run main.py day5 --mode mfa --live      # hand-off: you click Login in Live View
 ```
 
-With pip, replace `uv run` with `.venv\Scripts\python.exe`, for example `.venv\Scripts\python.exe main.py day3` (on macOS and Linux, `.venv/bin/python main.py day3`).
+With pip, replace `uv run` with `python`.
 
 | Option | Works on | Effect |
 | --- | --- | --- |
-| `--live` | day4, day5 | Pins Live View on the right of the screen. On macOS and Linux it opens in the default browser instead |
+| `--live` | day4, day5 | Opens Live View in your browser |
 | `--mode` | day5 | `mfa`, `bot`, `repeat` (default) or `repeat-serial` |
 
 `uv run main.py --help` lists them. Days 3 to 5 need sections 3.3 and 3.4 done; `day2-agent` needs 3.3; `day2-check` needs only 3.2. Every day reads its settings from `.env` (3.6).
