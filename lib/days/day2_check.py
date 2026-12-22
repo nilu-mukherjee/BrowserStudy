@@ -4,10 +4,9 @@ No model is involved; the code calls every tool itself. For two public pages it 
 snapshot, runs a small JavaScript probe (user agent, window sizes, plugins) and saves a
 screenshot. The Day 2 finding: the sessions run HeadlessChrome on Linux at 1280 x 720.
 
-Output in out\\: results-<date-time>.md, one screenshot per page, and an optional screen
-recording (recording-<date-time>.mp4) when ffmpeg is installed.
+Output in out\\: results-<date-time>.md and one screenshot per page.
 
-Run:  uv run main.py day2-check   (add --no-screen-recording to skip the ffmpeg video)
+Run:  uv run main.py day2-check
 """
 from __future__ import annotations
 
@@ -22,7 +21,6 @@ from lib.browser import BrowserSession, McpConnection, text_of
 from lib.config import StudyConfig
 from lib.console import Console
 from lib.live_view import LiveView
-from lib.screen_recorder import ScreenRecorder
 
 # Runs inside the remote page. A headless browser shows HeadlessChrome in the user agent,
 # has no window frame (outer size equals inner size) and reports no plugins.
@@ -43,26 +41,19 @@ class HeadlessCheck:
 
     Args:
         config: The study settings.
-        record_screen: True to record the desktop with ffmpeg while the check runs.
     """
 
     PAGES_TO_CHECK = ["https://example.com", "https://playwright.dev"]
 
-    def __init__(self, config: StudyConfig, record_screen: bool = True):
+    def __init__(self, config: StudyConfig):
         self.config = config
-        self.record_screen = record_screen
         self.run_label = datetime.datetime.now().strftime("%Y%m%d-%H%M")
         self.console = Console(log_file=config.output_path(f"results-{self.run_label}.md"), start_empty=True)
-        # Short pauses between steps make the screen recording easier to follow.
+        # Short pauses between steps make the run easier to follow in Live View.
         self.pause_seconds = float(os.environ.get("STEP_PAUSE", "4"))
 
     def run(self) -> None:
-        """Run the check, with the screen recording around it if asked for."""
-        screen_recorder = None
-        if self.record_screen:
-            screen_recorder = ScreenRecorder(self.config.output_path(f"recording-{self.run_label}.mp4"))
-            if not screen_recorder.start():
-                screen_recorder = None
+        """Run the check and report any error."""
         try:
             asyncio.run(self.check_browser())
         except BaseException as error:
@@ -71,11 +62,6 @@ class HeadlessCheck:
                 details = "".join(traceback.format_exception(single_error))[-2500:]
                 self.console.say("\nRUN ERROR:\n```\n" + details + "\n```")
         finally:
-            if screen_recorder:
-                screen_recorder.stop()
-                self.console.say(f"\nRecording: {self.config.shown_path(screen_recorder.video_file)}")
-            else:
-                self.console.say("\nRecording: none (screen recording off or ffmpeg not found)")
             print("RUN DONE", flush=True)
 
     async def check_browser(self) -> None:
@@ -144,6 +130,6 @@ class HeadlessCheck:
         await asyncio.sleep(self.pause_seconds)
 
 
-def run(record_screen: bool = True) -> None:
+def run() -> None:
     """Start the Day 2 check (called by main.py)."""
-    HeadlessCheck(StudyConfig(), record_screen=record_screen).run()
+    HeadlessCheck(StudyConfig()).run()

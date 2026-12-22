@@ -65,9 +65,6 @@ class Day5Experiments:
         self.repeat_count = repeat_count or int(os.environ.get("DAY5_RUNS", "3"))
         self.evidence_folder = config.output_path("day5", mode)
         self.screenshot_folder = os.path.join(self.evidence_folder, "screenshots")
-        # While a person is needed, this file exists, so anything watching the run (for example a
-        # screen recording) can tell when the hand-off starts and ends.
-        self.waiting_for_person_file = config.output_path("day5", "WAITING_FOR_PERSON.txt")
         self.sign_in = AzureSignIn(config.mcp_scope, config.azure_openai_scope)
         self.model = make_azure_openai_model(config, self.sign_in, retries=8,
                                              one_tool_call_at_a_time=(mode == "repeat-serial"))
@@ -81,8 +78,7 @@ class Day5Experiments:
         """Clear the old evidence for this mode, run the experiment and save summary.json."""
         shutil.rmtree(self.evidence_folder, ignore_errors=True)
         os.makedirs(self.screenshot_folder)
-        self.console = Console(log_file=os.path.join(self.evidence_folder, "run.log"), add_time=True,
-                               timing_marks_variable="DAY5_MARKS")
+        self.console = Console(log_file=os.path.join(self.evidence_folder, "run.log"), add_time=True)
         self.events = EventLog(os.path.join(self.evidence_folder, "events.jsonl"))
         say = self.console.say
 
@@ -275,26 +271,20 @@ class Day5Experiments:
             await experiments.take_screenshot(browser, "01-before-handoff.jpg")
             say("\n    >>> HAND-OFF: agent paused. Reason: " + reason, Console.YELLOW)
             say("    >>> In Live View: Take Control, click Login, then hand control back.", Console.YELLOW)
-            with open(experiments.waiting_for_person_file, "w", encoding="utf-8") as file:
-                file.write(datetime.datetime.now().isoformat())
             waiting_since, page_checks = time.time(), 0
-            try:
-                while time.time() - waiting_since < 12 * 60:
-                    await asyncio.sleep(5)
-                    page_checks += 1
-                    if "Logout" in await browser.page_text():
-                        summary["handoff_wait_s"] = round(time.time() - waiting_since, 1)
-                        summary["handoff_polls"] = page_checks
-                        say(f"    <<< page changed after {summary['handoff_wait_s']} s: person finished. "
-                            "Agent resumes.\n", Console.GREEN)
-                        await experiments.take_screenshot(browser, "02-after-handoff.jpg")
-                        return "The person finished the step. The page has changed; take a fresh snapshot now."
-                summary["handoff_wait_s"] = "timed out after 12 min"
-                say("    <<< no change after 12 minutes; agent resumes without it", Console.YELLOW)
-                return "The person did not finish within 12 minutes. Take a fresh snapshot and report what you see."
-            finally:
-                if os.path.exists(experiments.waiting_for_person_file):
-                    os.remove(experiments.waiting_for_person_file)
+            while time.time() - waiting_since < 12 * 60:
+                await asyncio.sleep(5)
+                page_checks += 1
+                if "Logout" in await browser.page_text():
+                    summary["handoff_wait_s"] = round(time.time() - waiting_since, 1)
+                    summary["handoff_polls"] = page_checks
+                    say(f"    <<< page changed after {summary['handoff_wait_s']} s: person finished. "
+                        "Agent resumes.\n", Console.GREEN)
+                    await experiments.take_screenshot(browser, "02-after-handoff.jpg")
+                    return "The person finished the step. The page has changed; take a fresh snapshot now."
+            summary["handoff_wait_s"] = "timed out after 12 min"
+            say("    <<< no change after 12 minutes; agent resumes without it", Console.YELLOW)
+            return "The person did not finish within 12 minutes. Take a fresh snapshot and report what you see."
 
         return request_person_step
 

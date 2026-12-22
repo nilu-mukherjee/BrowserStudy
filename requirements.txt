@@ -9,9 +9,6 @@
 #              .venv\Scripts\python.exe -m pip install -r requirements.txt
 # Or with uv:  uv sync   (uses pyproject.toml + uv.lock, same versions)
 #
-# Not a Python library, so not listed here: ffmpeg (only for the optional screen recording on
-# the Day 2 check). Install it with: winget install --id Gyan.FFmpeg -e
-#
 # mcp stays at 1.30.0 on purpose: newer releases renamed the client API this code uses.
 
 # --- Used directly by the code in lib/ ------------------------------------------------------

@@ -3,7 +3,7 @@
 Two ways:
     open_in_default_browser  a normal tab, good for watching.
     open_pinned_window       a separate Chrome window with no address bar, pinned on the right of
-                             the screen and kept on top. Used for the screen recordings, and for
+                             the screen and kept on top. Used for
                              the Day 5 Take Control step where a person clicks Login.
 
 Note: once the session closes, its Live View page shows "Connection failed". That is expected.
@@ -27,7 +27,7 @@ class LiveView:
     """
 
     # Right-hand side of a 1920-wide screen. The top is above the screen edge so the title bar
-    # is hidden in recordings.
+    # is hidden.
     WINDOW_LEFT, WINDOW_TOP, WINDOW_WIDTH, WINDOW_HEIGHT = 1100, -48, 820, 1128
     # Chrome process IDs are noted here so close_pinned_windows() can find them later.
     OPEN_WINDOWS_FILE = StudyConfig().output_path("day4", "chrome.pid")

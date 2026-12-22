@@ -17,8 +17,7 @@ per job:
     quotes.py           QuoteParser and SeenQuotes: read quotes from a page snapshot and
                         remember which ones were already reported.
     live_view.py        LiveView opens a session's Live View, in the default browser or in a
-                        pinned Chrome window for recordings.
-    screen_recorder.py  ScreenRecorder: optional ffmpeg recording of the whole screen.
+                        pinned Chrome window.
     days/               One class per study day: HeadlessCheck, AgentDemo, ChangeTracking,
                         SignedInReport and Day5Experiments.
 

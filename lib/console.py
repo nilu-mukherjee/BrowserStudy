@@ -21,9 +21,6 @@ class Console:
         log_file: File that gets a copy of every line, or None to print only.
         start_empty: True to empty the log file first, False to add to what is there.
         add_time: True to start each line in the log file with the time (HH:MM:SS).
-        timing_marks_variable: Name of an environment variable. When that variable holds a
-            file path, each line is also written there with the exact time. The video edits
-            used these marks to find where each step starts. Leave it None otherwise.
     """
 
     CYAN = "\033[96m"
@@ -32,10 +29,9 @@ class Console:
     RESET = "\033[0m"
 
     def __init__(self, log_file: str | None = None, start_empty: bool = False,
-                 add_time: bool = False, timing_marks_variable: str | None = None):
+                 add_time: bool = False):
         self.log_file = log_file
         self.add_time = add_time
-        self.timing_marks_variable = timing_marks_variable
         if log_file:
             os.makedirs(os.path.dirname(log_file), exist_ok=True)
             if start_empty:
@@ -62,10 +58,6 @@ class Console:
             time_prefix = f"{datetime.datetime.now():%H:%M:%S}  " if self.add_time else ""
             with open(self.log_file, "a", encoding="utf-8") as file:
                 file.write(time_prefix + message + "\n")
-        marks_file = os.environ.get(self.timing_marks_variable) if self.timing_marks_variable else None
-        if marks_file:
-            with open(marks_file, "a", encoding="utf-8") as file:
-                file.write(f"{time.time()}\t{message.strip()}\n")
 
 
 class EventLog:

@@ -59,7 +59,6 @@ BrowserStudy/
     ├── prompts.py            Every instruction given to the agent
     ├── quotes.py             QuoteParser, SeenQuotes: change tracking on the practice site
     ├── recording.py          SessionRecorder: records every browser session (see 3.5)
-    ├── screen_recorder.py    ScreenRecorder: optional ffmpeg screen recording
     └── days/
         ├── __init__.py
         ├── day2_agent.py     Day 2: the agent picks its own steps
@@ -87,7 +86,6 @@ the code reads on later runs (`day3-state.json`, `day4\state.json`).
 | uv (recommended) | 0.13.15 | Creates `.venv` and installs the exact versions from `uv.lock` |
 | Azure Developer CLI (`azd`) | any recent | The code gets its Entra ID tokens from this login |
 | Azure CLI (`az`) | 2.94.1 checked | The one-time Azure setup commands in section 3 |
-| ffmpeg | any recent | Optional, for the screen recording on the Day 2 check |
 | Google Chrome | any recent | Optional, for `--live` (the pinned Live View window); set its path in `CHROME_PATH` (3.6) |
 | Azure subscription | with Owner rights | To create resources and give roles (section 3) |
 
@@ -117,14 +115,6 @@ python -m venv .venv
 ```
 
 `requirements.txt` holds the same 68 pinned versions as `uv.lock`. The eight libraries the code imports directly are at the top: `mcp`, `httpx`, `azure-identity`, `langchain`, `langchain-core`, `langchain-openai`, `langchain-mcp-adapters` and `langgraph`. Keep `mcp` at **1.30.0**: newer releases renamed the client API this code uses.
-
-### Optional: ffmpeg
-
-```powershell
-winget install --id Gyan.FFmpeg -e
-```
-
-Skip it if you run the Day 2 check with `--no-screen-recording`.
 
 ---
 
@@ -456,7 +446,6 @@ With pip, replace `uv run` with `.venv\Scripts\python.exe`, for example `.venv\S
 | Option | Works on | Effect |
 | --- | --- | --- |
 | `--live` | day4, day5 | Pins Live View on the right of the screen |
-| `--no-screen-recording` | day2-check | Skips the ffmpeg screen recording |
 | `--mode` | day5 | `mfa`, `bot`, `repeat` (default) or `repeat-serial` |
 
 `uv run main.py --help` lists them. Days 3 to 5 need sections 3.3 and 3.4 done; `day2-agent` needs 3.3; `day2-check` needs only 3.2. Every day reads its settings from `.env` (3.6).
@@ -466,7 +455,7 @@ With pip, replace `uv run` with `.venv\Scripts\python.exe`, for example `.venv\S
 | Day | Files |
 | --- | --- |
 | every day | `sessions.log`: one line per browser session (script, session ID, time) |
-| day2-check | `results-<time>.md`, `example_com-<time>.png`, `playwright_dev-<time>.png`, and `recording-<time>.mp4` unless `--no-screen-recording` |
+| day2-check | `results-<time>.md`, `example_com-<time>.png`, `playwright_dev-<time>.png` |
 | day2-agent | `agent-session.log` |
 | day3 | `day3-state.json` (quotes already seen), `day3-report-run<N>.md` |
 | day4 | `day4\` folder: `report.md`, `state.json` (quotes seen), `screenshots\` |

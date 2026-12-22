@@ -12,7 +12,6 @@ Usage (from the project folder):
 
 Options:
     --live                   Pin Live View on the right of the screen (day4 and day5).
-    --no-screen-recording    Skip the ffmpeg screen recording (day2-check).
 
 Every browser session is recorded (a Playwright trace you can replay in the portal under
 Browser sessions > Browser activity log), and its ID is added to out\\sessions.log.
@@ -36,8 +35,6 @@ def read_command_line() -> argparse.Namespace:
                         help="Day 5 only: which experiment to run (default: repeat)")
     parser.add_argument("--live", action="store_true",
                         help="Day 4 and Day 5: pin Live View on the right of the screen")
-    parser.add_argument("--no-screen-recording", action="store_true",
-                        help="Day 2 check: don't record the screen with ffmpeg")
     return parser.parse_args()
 
 
@@ -51,7 +48,7 @@ def main() -> None:
     # Each day is imported only when chosen, so a problem in one day can't stop the others.
     if options.day == "day2-check":
         from lib.days import day2_check
-        day2_check.run(record_screen=not options.no_screen_recording)
+        day2_check.run()
     elif options.day == "day2-agent":
         from lib.days import day2_agent
         day2_agent.run()

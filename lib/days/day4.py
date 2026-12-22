@@ -13,7 +13,7 @@ pages and saved 54 screenshots in 2.8 minutes, with no errors.
 
 Output in out\\day4\\: report.md, state.json and screenshots\\.
 
-Run:  uv run main.py day4   (add --live to pin Live View on the right, as in the recording)
+Run:  uv run main.py day4   (add --live to pin Live View on the right)
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ class SignedInReport:
 
     Args:
         config: The study settings.
-        show_live_view: True to pin Live View on the right of the screen (for recordings).
+        show_live_view: True to pin Live View on the right of the screen.
     """
 
     LAST_PAGE_TO_TRY = 50  # the site has 10 pages; this is only a safety stop
@@ -64,7 +64,7 @@ class SignedInReport:
     def __init__(self, config: StudyConfig, show_live_view: bool = False):
         self.config = config
         self.show_live_view = show_live_view
-        self.console = Console(timing_marks_variable="DAY4_MARKS")
+        self.console = Console()
         self.sign_in = AzureSignIn(config.mcp_scope, config.azure_openai_scope)
         # Many model calls in a row can hit rate limits, so allow more retries than Day 3.
         self.model = make_azure_openai_model(config, self.sign_in, retries=8)

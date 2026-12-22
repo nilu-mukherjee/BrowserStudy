@@ -63,7 +63,7 @@ Viewing a trace needed two one-time additions on the storage account (README sec
 
 Other findings:
 
-- The remote MCP server has **no video tool**. **Live View** shows the session in real time; to capture video of it, screen-record the screen while Live View is open. The Day 2 check can do this with ffmpeg (`lib/screen_recorder.py`).
+- The remote MCP server has **no video tool**. **Live View** shows the session in real time.
 - `browser_take_screenshot` returns screenshots inline, so the code saves one per step.
 - The **Browser activity log** lists each session with start, end, billable time, status, browser type, OS and creator.
 
