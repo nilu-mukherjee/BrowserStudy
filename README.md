@@ -75,6 +75,7 @@ BrowserStudy/
 | What | Version used in the study | Why |
 | --- | --- | --- |
 | Windows | Windows 11 | The setup commands are PowerShell; `pyproject.toml` limits uv to Windows |
+| Git | any recent | To clone the repository |
 | Python | CPython 3.14.11 | `pyproject.toml` asks for 3.14 or newer |
 | uv (recommended) | 0.13.15 | Creates `.venv` and installs the exact versions from `uv.lock` |
 | Azure Developer CLI (`azd`) | any recent | The code gets its Entra ID tokens from this login |
@@ -84,11 +85,14 @@ BrowserStudy/
 
 ### Get the code
 
-Copy the `BrowserStudy` folder to the PC (for example `E:\BrowserStudy`) and open PowerShell in it:
+Clone the repository and open PowerShell in the new folder:
 
 ```powershell
-cd E:\BrowserStudy
+git clone https://github.com/nilu-mukherjee/BrowserStudy.git
+cd BrowserStudy
 ```
+
+Run the commands in this README from that folder.
 
 ### Install the Python libraries
 
