@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 import tempfile
 import time
 import webbrowser
@@ -22,8 +23,8 @@ from lib.config import StudyConfig
 class LiveView:
     """Opens Live View pages and closes the pinned windows it opened.
 
-    The pinned-window parts use Windows APIs, so they only work on Windows. They are loaded the
-    first time a pinned window is opened, so importing this module works anywhere.
+    Pinning uses Windows APIs. On macOS and Linux, open_pinned_window opens a normal tab in the
+    default browser instead.
     """
 
     # Right-hand side of a 1920-wide screen. The top is above the screen edge so the title bar
@@ -39,7 +40,13 @@ class LiveView:
 
     @classmethod
     def open_pinned_window(cls, url: str) -> None:
-        """Open the Live View link in a Chrome app window with a fresh profile, pinned on the right."""
+        """Open the Live View link in a Chrome app window with a fresh profile, pinned on the right.
+
+        Outside Windows the link opens in the default browser.
+        """
+        if sys.platform != "win32":
+            webbrowser.open(url)
+            return
         temporary_profile = tempfile.mkdtemp(prefix="day4live")
         chrome = subprocess.Popen([
             StudyConfig().chrome_path, f"--user-data-dir={temporary_profile}", "--no-first-run",

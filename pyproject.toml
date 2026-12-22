@@ -21,8 +21,8 @@ dependencies = [
 [tool.uv]
 # main.py is run as a script; the folder isn't installed as a package.
 package = false
-# The study only runs on this Windows PC, with the standard (CPython) Python.
-environments = ["sys_platform == 'win32' and platform_python_implementation == 'CPython'"]
+# Windows, macOS and Linux, with the standard (CPython) Python.
+environments = ["platform_python_implementation == 'CPython'"]
 # Every other library stays at the exact version the study runs used, so results stay comparable.
 constraint-dependencies = [
     "annotated-types==0.8.0", "anyio==4.16.0", "attrs==26.1.0", "azure-core==1.41.0",
