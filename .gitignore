@@ -13,4 +13,4 @@ __pycache__/
 *.egg-info/
 
 # local editor settings (holds the workspace address)
-.vscode/mcp.json
+.vscode/
