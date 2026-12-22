@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "playwrightWorkspace": {
+      "type": "http",
+      "url": "https://<region>.mcp.playwright.microsoft.com/playwrightworkspaces/<workspace-id>/mcp",
+      "headers": {
+        "x-ms-enable-sessionartifacts": "Enabled"
+      }
+    }
+  }
+}

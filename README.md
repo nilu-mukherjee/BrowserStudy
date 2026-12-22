@@ -48,7 +48,7 @@ BrowserStudy/
 ├── uv.lock                 uv's lock file (exact versions)
 ├── README.md               This file
 ├── GUIDE.md                Background: what the Microsoft docs confirm, design choices, findings
-├── .vscode/mcp.json        The same MCP server for VS Code (with session recording on)
+├── .vscode/mcp.example.json  Copy to mcp.json: the same MCP server for VS Code (with session recording on)
 ├── lib/                    All the study code
 │   ├── config.py           StudyConfig: reads every setting from .env
 │   ├── auth.py             AzureSignIn, EntraBearerAuth: Entra ID tokens from azd
@@ -377,7 +377,7 @@ Every setting lives in `.env` in the project folder; nothing is written in the c
 
 `.env` holds IDs and addresses, never a password or key: sign-in uses the `azd` login, and the practice site's login stays in Key Vault. `.env.example` has the same lines with placeholders.
 
-VS Code reads its own copy of the MCP address in `.vscode\mcp.json` (with the recording header). Change its `url` too if you change `PLAYWRIGHT_MCP_URL`. VS Code signs in with Entra ID itself when you start the server.
+VS Code reads its own copy of the MCP address in `.vscode\mcp.json` (with the recording header). Create it by copying `.vscode\mcp.example.json`, then set its `url`. Change it too if you change `PLAYWRIGHT_MCP_URL`. VS Code signs in with Entra ID itself when you start the server.
 
 ### 3.7 Cost and clean-up
 
