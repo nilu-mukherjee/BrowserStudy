@@ -46,7 +46,7 @@ class StudyConfig:
         azure_openai_api_version  AZURE_OPENAI_API_VERSION    API version langchain-openai sends
         practice_site             PRACTICE_SITE               the practice site used from Day 3 on
         output_folder             OUTPUT_FOLDER               results folder, inside the project folder
-        edge_path                 EDGE_PATH                   msedge.exe, only for --live
+        chrome_path               CHROME_PATH                 chrome.exe, only for --live
 
     read_secret_store_id() and read_azure_openai_endpoint() read PLAYWRIGHT_SECRET_STORE_ID and
     AZURE_OPENAI_ENDPOINT.
@@ -85,9 +85,9 @@ class StudyConfig:
         return os.path.join(self.project_folder, read_setting("OUTPUT_FOLDER"))
 
     @property
-    def edge_path(self) -> str:
-        """Microsoft Edge, used to pin Live View on the screen (--live on Days 4 and 5)."""
-        return read_setting("EDGE_PATH")
+    def chrome_path(self) -> str:
+        """Google Chrome, used to pin Live View on the screen (--live on Days 4 and 5)."""
+        return read_setting("CHROME_PATH")
 
     def output_path(self, *parts: str) -> str:
         """Build a path inside the results folder, for example output_path("day4", "report.md").

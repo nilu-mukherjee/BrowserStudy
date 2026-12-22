@@ -371,7 +371,7 @@ Every setting lives in `.env` in the project folder; nothing is written in the c
 | `KEY_VAULT_NAME` | `kv-nilu-study-8579` | 3.4; the code doesn't read it |
 | `PRACTICE_SITE` | `https://quotes.toscrape.com` | Leave for the study days |
 | `OUTPUT_FOLDER` | `out` | Results folder, inside the project folder |
-| `EDGE_PATH` | `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` | Only for `--live` |
+| `CHROME_PATH` | `C:\Program Files\Google\Chrome\Application\chrome.exe` | Only for `--live` |
 | `STEP_PAUSE` | not set (4 seconds) | Optional: pause between Day 2 check steps |
 | `DAY5_RUNS` | not set (3 runs) | Optional: how many Day 5 repeat runs |
 
