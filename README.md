@@ -40,30 +40,38 @@ The practice website is the public demo site [quotes.toscrape.com](https://quote
 
 ```text
 BrowserStudy/
-├── main.py                 Starts any day:  uv run main.py <day> [options]
-├── .env                    Your settings: workspace address, Azure OpenAI, secret store (no passwords)
-├── .env.example            The same lines with placeholders, to start a new .env from
-├── requirements.txt        Exact library versions for pip
-├── pyproject.toml          The same libraries for uv
-├── uv.lock                 uv's lock file (exact versions)
-├── README.md               This file
-├── GUIDE.md                Background: what the Microsoft docs confirm, design choices, findings
-├── lib/                    All the study code
-│   ├── config.py           StudyConfig: reads every setting from .env
-│   ├── auth.py             AzureSignIn, EntraBearerAuth: Entra ID tokens from azd
-│   ├── browser.py          McpConnection, BrowserSession: open, use and close one remote browser
-│   ├── agent.py            Azure OpenAI model, allowed tool sets, BrowserAgent (LangGraph)
-│   ├── recording.py        SessionRecorder: records every browser session (see 3.5)
-│   ├── prompts.py          Every instruction given to the agent
-│   ├── quotes.py           QuoteParser, SeenQuotes: change tracking on the practice site
-│   ├── console.py          Console (progress + log file), EventLog (timed JSON lines)
-│   ├── live_view.py        LiveView: opens a session's Live View
-│   ├── screen_recorder.py  ScreenRecorder: optional ffmpeg screen recording
-│   └── days/               One class per day: HeadlessCheck, AgentDemo, ChangeTracking,
-│                           SignedInReport, Day5Experiments
-└── out/                    Everything a run produces, plus the saved quote lists the code reads
-                            (day3-state.json, day4\state.json)
+├── .env.example              Settings with placeholders: copy it to .env
+├── .gitignore                Keeps .env, out/, .venv and .vscode off GitHub
+├── GUIDE.md                  Background: what the Microsoft docs confirm, design choices, findings
+├── README.md                 This file
+├── main.py                   Starts any day:  uv run main.py <day> [options]
+├── pyproject.toml            The libraries for uv
+├── requirements.txt          Exact library versions for pip
+├── uv.lock                   uv's lock file (exact versions)
+└── lib/                      All the study code
+    ├── __init__.py           Short map of the package
+    ├── agent.py              Azure OpenAI model, allowed tool sets, BrowserAgent (LangGraph)
+    ├── auth.py               AzureSignIn, EntraBearerAuth: Entra ID tokens from azd
+    ├── browser.py            McpConnection, BrowserSession: open, use and close one remote browser
+    ├── config.py             StudyConfig: reads every setting from .env
+    ├── console.py            Console (progress + log file), EventLog (timed JSON lines)
+    ├── live_view.py          LiveView: opens a session's Live View
+    ├── prompts.py            Every instruction given to the agent
+    ├── quotes.py             QuoteParser, SeenQuotes: change tracking on the practice site
+    ├── recording.py          SessionRecorder: records every browser session (see 3.5)
+    ├── screen_recorder.py    ScreenRecorder: optional ffmpeg screen recording
+    └── days/
+        ├── __init__.py
+        ├── day2_agent.py     Day 2: the agent picks its own steps
+        ├── day2_check.py     Day 2: headless check
+        ├── day3.py           Day 3: sign-in and change tracking
+        ├── day4.py           Day 4: long signed-in run with a report
+        └── day5.py           Day 5: bot detection, repeat runs, hand-off
 ```
+
+Two more appear on your PC and are not in the repository: `.env`, your own settings (copied from
+`.env.example`), and `out\`, which holds everything a run produces, including the saved quote lists
+the code reads on later runs (`day3-state.json`, `day4\state.json`).
 
 ---
 
