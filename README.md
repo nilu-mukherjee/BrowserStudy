@@ -81,6 +81,7 @@ BrowserStudy/
 | Azure Developer CLI (`azd`) | any recent | The code gets its Entra ID tokens from this login |
 | Azure CLI (`az`) | 2.94.1 checked | The one-time Azure setup commands in section 3 |
 | ffmpeg | any recent | Optional, for the screen recording on the Day 2 check |
+| Google Chrome | any recent | Optional, for `--live` (the pinned Live View window); set its path in `CHROME_PATH` (3.6) |
 | Azure subscription | with Owner rights | To create resources and give roles (section 3) |
 
 ### Get the code
