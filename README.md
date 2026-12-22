@@ -120,6 +120,19 @@ Skip it if you run the Day 2 check with `--no-screen-recording`.
 
 ---
 
+### Run it with your own account
+
+The repository holds no credentials. Each person uses their own Azure account and settings:
+
+1. Set up your own Azure resources (section 3).
+2. Copy `.env.example` to `.env` and fill in your own addresses and IDs (section 3.6). Git ignores `.env`, so it stays on your PC.
+3. Sign in with your own account: `azd auth login --tenant-id <your-tenant-id>`.
+4. Save your own test login in your own Key Vault (section 3.4).
+
+The names shown in this README, such as `nilu-browser-study` and `kv-nilu-study-8579`, are the ones used in the study. Replace them with yours.
+
+---
+
 ## 3. How to do: Azure setup
 
 Every step is written out here with its commands; the project has no setup scripts. Run the commands in **PowerShell**, in the project folder. You do this once. Most of the 20 to 30 minutes is waiting for Azure.
